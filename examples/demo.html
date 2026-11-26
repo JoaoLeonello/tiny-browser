@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>tiny-browser demo</title>
+<style>
+body { max-width: 760px; margin: 0 auto; padding: 16px; font-family: sans-serif; color: #222; }
+header { background: #1d3557; color: white; padding: 12px 16px; border-bottom: 4px solid #e63946; }
+header h1 { margin: 0; font-size: 26px; }
+header p { margin: 4px 0 0 0; color: #a8dadc; }
+.note { background-color: #f1faee; border-left: 4px solid #457b9d; padding: 8px 12px; }
+#stack li > b { color: #e63946; }
+table.grid { border: 1px solid #999; }
+table.grid th { background: #a8dadc; text-align: left; }
+.right { text-align: right; }
+@media (max-width: 600px) { .wide-only { display: none; } }
+@media print { body { color: red; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>tiny-browser</h1>
+  <p>HTML parser, CSS cascade, block and inline layout, rendered with SDL2.</p>
+</header>
+
+<h2>The pipeline</h2>
+<ol id="stack">
+  <li><b>Network:</b> URL parsing, HTTP/1.1 over TCP, HTTPS with OpenSSL, redirects, chunked bodies.</li>
+  <li><b>HTML:</b> tokenizer and tree builder with implied end tags (<code>&lt;p&gt;</code>, <code>&lt;li&gt;</code>, <code>&lt;td&gt;</code>).</li>
+  <li><b>CSS:</b> selectors, specificity, inheritance, shorthands and <code>@media</code>.</li>
+  <li><b>Layout:</b> block flow with margin collapsing, line breaking, tables.</li>
+  <li><b>Paint:</b> display list drawn with SDL2 and SDL2_ttf.</li>
+</ol>
+
+<p class="note">Text can be <b>bold</b>, <i>italic</i>, <u>underlined</u>, <code>monospaced</code>,
+<span style="color: #e63946">colored with inline styles</span> or a <a href="https://example.com/">link</a>.
+Entities work too: caf&eacute;, a&ccedil;&atilde;o, &copy; 2026, 3 &times; 4 &rarr; 12.</p>
+
+<h2>Tables</h2>
+<table class="grid">
+  <tr><th>Phase</th><th>File</th><th class="right">Lines</th></tr>
+  <tr><td>Networking</td><td><code>src/net.cpp</code></td><td class="right">~280</td></tr>
+  <tr><td>HTML parsing</td><td><code>src/html.cpp</code></td><td class="right">~250</td></tr>
+  <tr><td>Style</td><td><code>src/css.cpp</code></td><td class="right">~450</td></tr>
+</table>
+
+<h2>Preformatted text</h2>
+<pre>int main() {
+    print(fact(10));
+    return 0;
+}</pre>
+
+<p class="wide-only" style="text-align: center">This line only shows on windows wider than 600px.</p>
+</body>
+</html>
